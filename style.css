@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #f3bcc7;
+  font-family: Outfit, sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+header {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 28px;
+  padding: 36px 70px;
+  font-size: 14px;
+}
+
+header b {
+  font-weight: 500;
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 70px 52px;
+  animation: up .8s .3s both;
+}
+
+h1 {
+  font: 400 clamp(90px, 14vw, 230px)/.8 "Darker Grotesque", sans-serif;
+  letter-spacing: -.03em;
+  color: #f293a7;
+}
+
+h1 + p {
+  margin-top: 28px;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+h1 + p a {
+  color: #ffe3e8;
+  text-underline-offset: 3px;
+}
+
+.links {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #6b444d;
+  border-radius: 50px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.links a:hover {
+  border-color: #f3bcc7;
+}
+
+.links .discord {
+  background: #f7b3c1;
+  border-color: #f7b3c1;
+  color: #6b2236;
+}
+
+.links .discord:hover {
+  background: #f293a7;
+}
+
+.links svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.langs {
+  width: 350px;
+  margin-top: 40px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
+}
+
+.langs div {
+  display: flex;
+  width: max-content;
+  animation: slide 20s linear infinite;
+}
+
+.langs i {
+  margin-right: 36px;
+  font-size: 26px;
+}
+
+/* next and rust logos are black by default */
+.langs i:not(.colored) {
+  color: #eee;
+}
+
+.nums {
+  display: flex;
+  gap: 36px;
+  margin-top: 56px;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.nums b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  color: #f293a7;
+}
+
+.narrador {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  animation: fade 1.2s .4s both;
+}
+
+.narrador img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(270deg, #000 50%, transparent);
+  mask-image: linear-gradient(270deg, #000 50%, transparent);
+}
+
+.narrador span {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  font-size: 13px;
+  color: #1d2b28;
+}
+
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+@media (max-width: 1024px) {
+  .narrador { width: 45%; }
+}
+
+@media (max-width: 768px) {
+  header { padding: 28px 30px; }
+  main { padding: 0 30px 40px; }
+  h1 { font-size: 110px; }
+  .langs { width: 250px; }
+  .nums { gap: 20px; }
+  .narrador { width: 55%; }
+  .narrador img { opacity: .55; }
+  .narrador span { color: inherit; }
+}
+
+/* phones: photo goes on top instead of the side */
+@media (max-width: 480px) {
+  header { padding: 24px 20px; gap: 18px; }
+  main { padding: 0 20px 36px; }
+  h1 { font-size: 104px; }
+  h1 + p { font-size: 15px; }
+  .langs { width: 200px; margin-top: 30px; }
+  .langs i { font-size: 20px; }
+  .nums { margin-top: 32px; }
+  .nums b { font-size: 28px; }
+
+  .narrador {
+    top: 40px;
+    width: 100%;
+    height: 60%;
+  }
+
+  .narrador img {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
+
+  .narrador span {
+    top: -14px;
+    right: 20px;
+    bottom: auto;
+  }
+}

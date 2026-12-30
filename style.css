@@ -76,13 +76,11 @@ h1 + p a {
 }
 
 .links .discord {
-  background: #f7b3c1;
-  border-color: #f7b3c1;
-  color: #6b2236;
+  background: #333;
 }
 
 .links .discord:hover {
-  background: #f293a7;
+  background: #444;
 }
 
 .links svg {

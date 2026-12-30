@@ -3,11 +3,12 @@ const langs = document.querySelector('.langs div')
 langs.innerHTML += langs.innerHTML
 
 for (const el of document.querySelectorAll('.nums b')) {
-  const total = parseInt(el.textContent)
+  const text = el.textContent
+  const total = parseInt(text)
   let n = 0
 
   const timer = setInterval(() => {
-    el.textContent = '+' + n
+    el.textContent = text.replace(total, n)
     if (n++ >= total) clearInterval(timer)
   }, 1500 / total)
 }
